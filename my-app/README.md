@@ -8,6 +8,7 @@ Docs (read in order):
 - [02 — Entry point and App component](./docs/02-entry-and-app.md)
 - [03 — Components and Props](./docs/03-components.md)
 - [04 — Conditional Rendering](./docs/04-conditional-rendering.md)
+- [06 — Interactive Todos](./docs/06-interactive-todos.md)
 
 - [00 — All Steps (overview)](./docs/00-all-steps.md)
 
