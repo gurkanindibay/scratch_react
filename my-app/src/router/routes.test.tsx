@@ -32,15 +32,15 @@ describe('routes', () => {
         </MemoryRouter>
       )
 
-  // find an H2 heading matching the route label to avoid ambiguous matches
-  // The NotFound route uses a label 'NotFound' but the page shows '404 — Not Found',
-  // so normalize the expected text for that case.
-  const expected = r.label === 'NotFound' ? 'Not Found' : r.label
-  const re = new RegExp(expected, 'i')
+      // assert exact heading level per page: most pages use H2, NotFound uses H1
+      const expected = r.label === 'NotFound' ? 'Not Found' : r.label
+      const re = new RegExp(expected, 'i')
       const el = await screen.findByText((content, element) => {
-        // accept H2 or H1 headings; NotFound was changed from H2 to H1
-        const isHeading = element?.tagName === 'H2' || element?.tagName === 'H1'
-        return isHeading && re.test(content)
+        const tag = element?.tagName
+        if (r.label === 'NotFound') {
+          return tag === 'H1' && re.test(content)
+        }
+        return tag === 'H2' && re.test(content)
       })
       expect(el).toBeInTheDocument()
     })

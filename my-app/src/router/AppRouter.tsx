@@ -18,7 +18,14 @@ export default function AppRouter() {
         <nav>
           {navRoutes.map((r, idx) => (
             <span key={r.path}>
-              <NavLink to={r.path} style={({ isActive }) => ({ fontWeight: isActive ? 'bold' : 'normal' })}>
+              <NavLink
+                to={r.path}
+                style={({ isActive }) => ({
+                  fontWeight: isActive ? 'bold' : 'normal',
+                  textDecoration: isActive ? 'underline' : 'none',
+                  color: isActive ? '#0b5fff' : undefined,
+                })}
+              >
                 {r.label}
               </NavLink>
               {idx < navRoutes.length - 1 && ' | '}
