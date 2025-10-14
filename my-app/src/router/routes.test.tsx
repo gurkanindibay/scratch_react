@@ -18,8 +18,12 @@ afterEach(() => {
 describe('routes', () => {
   routes.forEach((r) => {
     it(`renders ${r.label} at ${r.path}`, async () => {
+      // MemoryRouter doesn't accept '*' as a location — use a real unmatched path
+      // when testing the catch-all NotFound route so the router can pick it up.
+      const entry = r.path === '*' ? '/this-path-does-not-exist' : r.path
+
       render(
-        <MemoryRouter initialEntries={[r.path]}>
+        <MemoryRouter initialEntries={[entry]}>
           <Routes>
             {routes.map((rt) => (
               <Route key={rt.path} path={rt.path} element={rt.element} />
@@ -28,8 +32,11 @@ describe('routes', () => {
         </MemoryRouter>
       )
 
-      // find an H2 heading matching the route label to avoid ambiguous matches
-      const re = new RegExp(r.label, 'i')
+  // find an H2 heading matching the route label to avoid ambiguous matches
+  // The NotFound route uses a label 'NotFound' but the page shows '404 — Not Found',
+  // so normalize the expected text for that case.
+  const expected = r.label === 'NotFound' ? 'Not Found' : r.label
+  const re = new RegExp(expected, 'i')
       const el = await screen.findByText((content, element) => {
         return element?.tagName === 'H2' && re.test(content)
       })

@@ -1,6 +1,7 @@
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, NavLink } from 'react-router-dom'
+import { Suspense } from 'react'
 import Welcome from '../components/Welcome'
-import routes from './routes'
+import routes, { navRoutes } from './routes'
 
 export default function AppRouter() {
   return (
@@ -15,10 +16,12 @@ export default function AppRouter() {
           </a>
         </div>
         <nav>
-          {routes.map((r, idx) => (
+          {navRoutes.map((r, idx) => (
             <span key={r.path}>
-              <Link to={r.path}>{r.label}</Link>
-              {idx < routes.length - 1 && ' | '}
+              <NavLink to={r.path} style={({ isActive }) => ({ fontWeight: isActive ? 'bold' : 'normal' })}>
+                {r.label}
+              </NavLink>
+              {idx < navRoutes.length - 1 && ' | '}
             </span>
           ))}
         </nav>
@@ -27,11 +30,13 @@ export default function AppRouter() {
       <main>
         <Welcome name="React Learner" />
 
-        <Routes>
-          {routes.map((r) => (
-            <Route key={r.path} path={r.path} element={r.element} />
-          ))}
-        </Routes>
+        <Suspense fallback={<div>Loading...</div>}>
+          <Routes>
+            {routes.map((r) => (
+              <Route key={r.path} path={r.path} element={r.element} />
+            ))}
+          </Routes>
+        </Suspense>
       </main>
 
       <footer>
