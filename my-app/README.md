@@ -9,6 +9,7 @@ Docs (read in order):
 - [03 — Components and Props](./docs/03-components.md)
 - [04 — Conditional Rendering](./docs/04-conditional-rendering.md)
 - [06 — Interactive Todos](./docs/06-interactive-todos.md)
+ - [07 — Session summary & next steps](./docs/07-summary.md)
 
 - [00 — All Steps (overview)](./docs/00-all-steps.md)
 
