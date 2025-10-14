@@ -59,15 +59,8 @@ npm run dev -- --port 5174
  
 09 — Routing (React Router)
  - What: Add routing to the app, multiple pages (Home, Todos, About).
- - Commands:
-
-09 — Routing (React Router)
-- What: Add routing to the app, multiple pages (Home, Todos, About).
-- Commands:
-```bash
-npm install react-router-dom
-```
-- Files: `src/App.tsx`, `src/pages/*`
+ - Files: `src/App.tsx`, `src/pages/*`
+ - Docs: `docs/09-routing.md`
 
 10 — Next topics / polishing
 - What: Context API, lifting state, performance optimizations, deployment (Vercel/Netlify), CI and linting.
