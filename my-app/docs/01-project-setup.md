@@ -3,8 +3,8 @@
 Commands run to create the project:
 
 ```bash
-npm create vite@latest my-app -- --template react-ts
-cd my-app
+npm create vite@latest step-by-step-react -- --template react-ts
+cd step-by-step-react
 npm install
 npm run dev
 ```

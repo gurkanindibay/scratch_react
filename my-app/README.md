@@ -15,8 +15,8 @@ Quick commands run in this session (copy-paste):
 
 ```bash
 # scaffold project
-npm create vite@latest my-app -- --template react-ts
-cd my-app
+npm create vite@latest step-by-step-react -- --template react-ts
+cd step-by-step-react
 npm install
 
 # start dev server
