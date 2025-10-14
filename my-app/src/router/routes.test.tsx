@@ -38,7 +38,9 @@ describe('routes', () => {
   const expected = r.label === 'NotFound' ? 'Not Found' : r.label
   const re = new RegExp(expected, 'i')
       const el = await screen.findByText((content, element) => {
-        return element?.tagName === 'H2' && re.test(content)
+        // accept H2 or H1 headings; NotFound was changed from H2 to H1
+        const isHeading = element?.tagName === 'H2' || element?.tagName === 'H1'
+        return isHeading && re.test(content)
       })
       expect(el).toBeInTheDocument()
     })
