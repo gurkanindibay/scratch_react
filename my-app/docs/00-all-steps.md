@@ -62,8 +62,38 @@ npm run dev -- --port 5174
  - Files: `src/App.tsx`, `src/pages/*`
  - Docs: `docs/09-routing.md`
 
-10 — Next topics / polishing
-- What: Context API, lifting state, performance optimizations, deployment (Vercel/Netlify), CI and linting.
+10 — Forms (controlled & uncontrolled)
+- What: Learn controlled vs uncontrolled forms in React, basic validation, and submit handling.
+- Actions:
+  - Add `src/components/FormDemo.tsx` demonstrating controlled inputs, basic validation, and a submit handler.
+  - Add `docs/10-forms.md` describing best practices and a small unit test for the form submit.
+
+11 — useRef patterns
+- What: Learn `useRef` for DOM refs, mutable instance-like values, and avoiding stale closures.
+- Actions:
+  - Add `src/components/RefDemo.tsx` with examples (focus an input, keep a mutable counter, clear timers on unmount).
+  - Add `docs/11-useref.md` explaining pitfalls and examples.
+
+12 — Custom hooks
+- What: Build small reusable hooks to encapsulate behavior and enable reuse.
+- Actions:
+  - Implement `src/hooks/useLocalStorage.ts` (state synchronized with localStorage).
+  - Implement `src/hooks/useFetch.ts` (fetch abstraction with AbortController and loading/error states).
+  - Add `docs/12-custom-hooks.md` and tests for the hooks.
+
+13 — Sharing state between components
+- What: Demonstrate patterns to share state: prop-drilling, lifting state up, and Context API.
+- Actions:
+  - Add `src/context/TodoContext.tsx` and `src/pages/TodosWithContext.tsx` showing add/toggle via context.
+  - Add `docs/13-state-sharing.md` comparing approaches and trade-offs.
+
+14 — React compilation & tooling (JSX compiler)
+- What: Explain how JSX is transformed, the role of the compiler (Babel, SWC, TypeScript), and how Vite handles dev vs production builds.
+- Actions:
+  - Add `docs/14-react-compiler.md` covering JSX transforms, recommended Vite/TS settings, and links to resources.
+
+15 — Polishing and deployment
+- What: CI, linting, performance optimizations, and deploy to Vercel/Netlify.
 - Commands for deployment (example Vercel):
 ```bash
 npm run build
