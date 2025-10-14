@@ -60,3 +60,36 @@ npm run dev
 
 If you'd like, I can add a small example showing nested routes or update the docs to demonstrate how to test a lazy-loaded route specifically.
 
+Testing lazy-loaded routes (example)
+
+When your route components are lazy-loaded with `React.lazy`, tests should wrap the route rendering in a `Suspense` fallback so the test waits for the lazy module to load. Here's a compact pattern you can use in tests:
+
+```tsx
+import { render, screen } from '@testing-library/react'
+import { MemoryRouter, Routes, Route } from 'react-router-dom'
+import { Suspense } from 'react'
+import routes from '../src/router/routes'
+
+test('renders lazy-loaded Todos route', async () => {
+	render(
+		<MemoryRouter initialEntries={["/todos"]}>
+			<Suspense fallback={<div>loading</div>}>
+				<Routes>
+					{routes.map(r => (
+						<Route key={r.path} path={r.path} element={r.element} />
+					))}
+				</Routes>
+			</Suspense>
+		</MemoryRouter>
+	)
+
+	// wait for the lazy component to render its heading
+	expect(await screen.findByRole('heading', { level: 2, name: /todos/i })).toBeInTheDocument()
+})
+```
+
+Notes:
+- Using `findBy*` queries is convenient because they wait for the DOM to update after the lazy component loads.
+- If your lazy modules perform data fetching on mount, stub network calls (e.g., `global.fetch`) in the test to keep things deterministic.
+
+
