@@ -53,13 +53,13 @@ npm test
 npm run dev -- --port 5174
 ```
 
-07 — Test interactive behavior
-- What: Add tests covering toggling and adding todos (user-event).
-- Files: `src/components/TodoList.test.tsx` (expand with user-event)
-
 08 — Effects & data fetching
-- What: Learn `useEffect` and fetch remote data (or mock it). Understand loading and error states.
-- Files: new `src/hooks/useFetch.ts` or expand `App.tsx`.
+ - What: Learn `useEffect` and fetch remote data (or mock it). Understand loading and error states.
+ - Files: see `docs/08-0-effects-fetching.md` and `docs/08-1-why-useeffect-in-react.md` for details.
+ 
+09 — Routing (React Router)
+ - What: Add routing to the app, multiple pages (Home, Todos, About).
+ - Commands:
 
 09 — Routing (React Router)
 - What: Add routing to the app, multiple pages (Home, Todos, About).

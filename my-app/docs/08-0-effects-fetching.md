@@ -4,6 +4,7 @@ This step demonstrates `useEffect` for fetching remote data and handling loading
 
 Files added:
 - `src/components/RemoteTodos.tsx` — demo component that fetches from jsonplaceholder.typicode.com and caches results locally.
+ - `docs/08-1-why-useeffect-in-react.md` — deeper explanation of `useEffect` (see link below).
 
 How it works:
 - On mount, the component checks `localStorage` for a cached copy. If present and valid, it uses that.
@@ -29,7 +30,7 @@ Try it:
 - Click Refresh to re-fetch.
 
 Notes & follow-ups:
-- For production use, add request cancellation (AbortController) and better cache invalidation.
+- For production use, consider enhancing cache invalidation logic (e.g., TTL expiration, manual invalidation API).
 - Add tests by mocking `fetch` and `localStorage` to verify behavior.
 
 Usage in this project (where to find and how it behaves)
@@ -69,6 +70,10 @@ Testing notes
 	- Mock `fetch` to throw and assert the error message and that clicking `Retry` calls `fetch` again.
 
 If you want, I can add example tests for `RemoteTodos` (mocking `fetch`/`localStorage`) as the next step.
+
+Further reading:
+
+- 09 — Why useEffect in React? — `docs/08-1-why-useeffect-in-react.md`
 
 Lifecycle call hierarchy & guidance
 
