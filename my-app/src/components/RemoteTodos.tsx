@@ -16,6 +16,17 @@ function RemoteTodos() {
   // ref holding the current controller for manual fetches
   const controllerRef = useRef<AbortController | null>(null);
 
+  // Why useEffect here?
+  // - Rendering must stay pure and fast: you should not start async work (like network
+  //   requests) directly during render or call setState synchronously while rendering.
+  // - `useEffect` runs after the component has rendered (after paint). It's the
+  //   correct place to start side effects like `fetch` and to install cleanup logic.
+  // - The effect's cleanup is where we abort in-flight requests to avoid updating
+  //   state after unmount (or when a newer request supersedes an older one).
+  //
+  // In short: we kick off the network request in the effect, then when the
+  // promise resolves we call `setTodos`. That keeps render pure and lets React
+  // manage the update lifecycle safely.
   useEffect(() => {
     const controller = new AbortController();
     const signal = controller.signal;

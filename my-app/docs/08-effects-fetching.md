@@ -69,3 +69,41 @@ Testing notes
 	- Mock `fetch` to throw and assert the error message and that clicking `Retry` calls `fetch` again.
 
 If you want, I can add example tests for `RemoteTodos` (mocking `fetch`/`localStorage`) as the next step.
+
+Lifecycle call hierarchy & guidance
+
+- Render phase: the component function runs to produce JSX. This must remain pure and free of side-effects.
+- Commit phase: React applies the DOM updates.
+- Effect phase: `useEffect` callbacks run (after paint), in the order they appear in the component. Each effect runs its cleanup (if any) before re-running when dependencies change.
+- Cleanup: returned cleanup functions run before effect re-runs and on unmount — use these to abort requests and remove subscriptions.
+
+Small lifecycle diagram (visual):
+
+```text
+  ┌───────────────┐
+  │ Render phase  │  // component function runs (pure)
+  └──────┬────────┘
+	  │
+	  ▼
+  ┌───────────────┐
+  │ Commit phase  │  // React applies DOM updates
+  └──────┬────────┘
+	  │
+	  ▼
+  ┌─────────────────────────────────────┐
+  │ Effect phase (useEffect callbacks)  │  // run after paint, in declaration order
+  └──────┬──────────────────┬───────────┘
+	  │                  │
+	  ▼                  ▼
+   effect A             effect B
+    (setup)              (setup)
+
+  // later, when deps change or on unmount:
+  cleanup A runs -> cleanup B runs (then re-run setups or finish)
+```
+
+Multiple effects vs a single effect
+
+- Use multiple `useEffect` hooks when side-effects are independent (different data sources, different triggers). Each effect gets its own dependency list and cleanup, which improves clarity and isolates failures.
+- Use a single `useEffect` when closely related requests must be coordinated together (for example, `Promise.all` where both responses are needed before updating state). A single effect can use one shared `AbortController` to cancel all of them together.
+- In `RemoteTodos`, the current pattern (one mount effect + a manual re-fetch function that uses a controller ref) is appropriate because the initial mount fetch and manual refresh are the same logical operation. If you add separate independent APIs to the same component later, prefer separate effects.
