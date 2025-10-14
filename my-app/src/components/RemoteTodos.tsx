@@ -27,6 +27,17 @@ function RemoteTodos() {
   // In short: we kick off the network request in the effect, then when the
   // promise resolves we call `setTodos`. That keeps render pure and lets React
   // manage the update lifecycle safely.
+  //
+  // Inline lifecycle diagram:
+  //
+  //  render() (pure)  ---> commit DOM ---> useEffect() runs (after paint)
+  //        |                                         |
+  //        |                                         +-- start fetch
+  //        |                                         |
+  //        +-----------------------------------------+ (later)
+  //                                                  |
+  //                                           effect cleanup (abort on unmount)
+  //
   useEffect(() => {
     const controller = new AbortController();
     const signal = controller.signal;
