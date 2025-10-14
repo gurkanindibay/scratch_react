@@ -4,6 +4,7 @@ import viteLogo from '/vite.svg'
 import './App.css'
 import Welcome from './components/Welcome'
 import TodoList from './components/TodoList'
+import RemoteTodos from './components/RemoteTodos'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -20,7 +21,8 @@ function App() {
       </div>
   <Welcome name="React Learner" />
   <TodoList />
-  <h1>Vite + React5</h1>
+  <RemoteTodos />
+  <h1>Vite + React</h1>
       <div className="card">
         <button onClick={() => setCount((count) => count + 1)}>
           count is {count}
